@@ -3,6 +3,10 @@ package com.techorda.neuro.demo.service.neuron;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Abstract class representing a neuron in a neural network.
+ * Each neuron has weights, a bias, and an activation function.
+ */
 @Getter
 @Setter
 public abstract class Neuron {
@@ -12,7 +16,7 @@ public abstract class Neuron {
 
     /**
      * Constructs a Neuron with a specified number of inputs.
-     * Initializes weights and bias with random values in the range [-0.5, 0.5).
+     * Initializes weights and bias with random values in the range [-0.5, 0.5].
      *
      * @param inputCount the number of input connections to this neuron
      */
@@ -48,4 +52,12 @@ public abstract class Neuron {
      * @return the result of the sigmoid function
      */
     protected abstract double activationFunction(double x);
+
+    /**
+     * Calculates the derivative of the activation function at the given input value.
+     *
+     * @param x the input value
+     * @return the derivative of the activation function
+     */
+    public abstract double derivative(double x);
 }
