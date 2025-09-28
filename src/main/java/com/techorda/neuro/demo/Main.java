@@ -1,33 +1,31 @@
 package com.techorda.neuro.demo;
 
 import com.techorda.neuro.demo.service.NeuronNetwork;
-import com.techorda.neuro.demo.util.CircleData;
+import com.techorda.neuro.demo.util.ThreeDigitsGenerator;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class Main {
     public static void main(String[] args) {
         int n = 800;
-        double radius = 5.0;
 
-        double[][] inputs = CircleData.generateInputs(n, radius);
-        double[][] outputs = CircleData.generateOutputs(inputs, radius);
+        double[][] inputs = ThreeDigitsGenerator.generateInputs(n);
+        double[][] outputs = ThreeDigitsGenerator.generateOutputs(inputs);
 
         NeuronNetwork net = new NeuronNetwork();
         net.train(inputs, outputs, 20000, 0.01);
 
         // Проверка точности
-        double[][] testPoints = {{3, 2}, {4, 4}, {0, 0}, {5, 0}, {6, 0}};
+        double[][] testPoints = {{0.3, 0.2, 0.5}, {0.4, 0.4, 0.8}, {0, 0, 0.1}, {0.5, 0, 0.6}, {0.6, 0, 1.2}};
 
         for (double[] point : testPoints) {
             double probability = net.predict(point)[0];
-            int predictedLabel = (int) Math.round(probability);
 
             // Математически верный результат
-            int actualLabel = (point[0] * point[0] + point[1] * point[1] <= Math.sqrt(radius)) ? 1 : 0;
+            double actualLabel = Math.max(point[0], Math.max(point[1], point[2]));
 
-            log.info("Point (" + point[0] + "," + point[1] + ")");
-            log.info("  Neural Net: probability=" + probability + ", label=" + predictedLabel);
+            log.info("Digits (" + point[0] + "," + point[1] + "," + point[2] + "):)");
+            log.info("  Neural Net: probability=" + probability);
             log.info("  Actual: label=" + actualLabel);
         }
     }

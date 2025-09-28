@@ -13,10 +13,9 @@ public class NeuronNetwork {
     private List<NeuronLayer> layers = new ArrayList<>();
 
     public NeuronNetwork() {
-        // Add layers: 2 input neurons, 2 hidden layers with 16 neurons each, 1 output neuron
-        layers.add(new NeuronLayer(2, 16, NeuronType.TANH));     // hidden layer 1
-        layers.add(new NeuronLayer(16, 16, NeuronType.TANH));    // `hidden layer` 2
-        layers.add(new NeuronLayer(16, 1, NeuronType.SIGMOID));  // output layer
+        // Add layers: 3 input neurons, 2 hidden layers with 16 neurons each, 1 output neuron
+        layers.add(new NeuronLayer(3, 16, NeuronType.RELU));     // hidden layer 1
+        layers.add(new NeuronLayer(16, 1, NeuronType.LINEAR));  // output layer
 
         // Weight initialization
         for (NeuronLayer layer : layers) {
