@@ -14,9 +14,9 @@ public class ThreeDigitsGenerator {
     public static double[][] generateInputs(int count) {
         double[][] inputs = new double[count][3];
         for (int i = 0; i < count; i++) {
-            inputs[i][0] = Math.random();
-            inputs[i][1] = Math.random();
-            inputs[i][2] = Math.random();
+            inputs[i][0] = Math.random() * 2 - 1;
+            inputs[i][1] = Math.random() * 2 - 1;
+            inputs[i][2] = Math.random() * 2 - 1;
         }
         return inputs;
     }
