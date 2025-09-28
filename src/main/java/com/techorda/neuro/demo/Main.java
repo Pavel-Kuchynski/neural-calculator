@@ -24,7 +24,7 @@ public class Main {
             int predictedLabel = (int) Math.round(probability);
 
             // Математически верный результат
-            int actualLabel = (point[0] * point[0] + point[1] * point[1] <= radius * radius) ? 1 : 0;
+            int actualLabel = (point[0] * point[0] + point[1] * point[1] <= Math.sqrt(radius)) ? 1 : 0;
 
             log.info("Point (" + point[0] + "," + point[1] + ")");
             log.info("  Neural Net: probability=" + probability + ", label=" + predictedLabel);
